@@ -12,6 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Arsip UI lama (tidak dipakai sejak frontend/ui-responsif)
+    "src/legacy/**",
+    // Komponen lama yang disimpan di tempat untuk backend (tidak diimpor UI Mantra)
+    "src/components/my/**",
+    "src/components/dashboard/**",
+    "src/components/auth/**",
+    "src/mock/**",
   ]),
 ]);
 
