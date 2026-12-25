@@ -1,0 +1,31 @@
+/* Mantra · koreksi token khusus front-end (PROMPT §8.1–8.2).
+ * mantra-tokens.css dibangkitkan dari plugin Figma — jangan diedit. Semua koreksi taruh di sini.
+ */
+
+:root {
+  /* Font: next/font memberi nama keluarga ber-hash lewat variabel CSS, jadi token font diarahkan ke sana. */
+  --mt-font-ui: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --mt-font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --mt-font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  /* §8.1 Logo mark: dulu memakai bg/footer yang di dark sama dengan latar gelap. */
+  --mt-brand-logo-mark: #15224F;
+  --mt-brand-logo-on: #FFFFFF;
+}
+
+:root[data-theme="dark"] {
+  --mt-brand-logo-mark: #96ACFE;
+  --mt-brand-logo-on: #0B0F18;
+}
+
+/* §8.2 Hover di dalam permukaan melayang (dropdown, popover, modal, panel notifikasi).
+ * Di dark, bg/hover = bg/surface-raised = #444B56 sehingga hover tidak terlihat.
+ * #4C535E: text/primary 7.23:1, text/secondary 5.75:1, text/muted 4.61:1 (lulus AA). */
+:root[data-theme="dark"] [data-surface="raised"] {
+  --mt-bg-hover: #4C535E;
+}
+
+@theme inline {
+  --color-brand-logo-mark: var(--mt-brand-logo-mark);
+  --color-brand-logo-on: var(--mt-brand-logo-on);
+}

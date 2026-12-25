@@ -1,0 +1,1032 @@
+/* Mantra · token desain (dibangkitkan dari plugin Figma Mantra — jangan diedit manual; ubah tokens/generate.js lalu ekspor ulang)
+ * 393 token semantic · light di :root, dark di [data-theme="dark"]
+ * Kontras: 290 pengecekan (light + dark), 0 gagal.
+ * Tailwind 4: blok @theme inline di bawah memetakan token → kelas bg-bg-page, text-text-primary, border-border-default, dst.
+ */
+:root {
+  color-scheme: light;
+  --mt-font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mt-font-serif: 'Newsreader', Georgia, serif;
+  --mt-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --mt-space-0: 0rem;
+  --mt-space-2: 0.125rem;
+  --mt-space-4: 0.25rem;
+  --mt-space-8: 0.5rem;
+  --mt-space-12: 0.75rem;
+  --mt-space-16: 1rem;
+  --mt-space-20: 1.25rem;
+  --mt-space-24: 1.5rem;
+  --mt-space-32: 2rem;
+  --mt-space-40: 2.5rem;
+  --mt-space-48: 3rem;
+  --mt-space-64: 4rem;
+  --mt-space-80: 5rem;
+  --mt-space-96: 6rem;
+  --mt-space-128: 8rem;
+  --mt-radius-none: 0px;
+  --mt-radius-xs: 4px;
+  --mt-radius-sm: 6px;
+  --mt-radius-md: 8px;
+  --mt-radius-lg: 12px;
+  --mt-radius-xl: 16px;
+  --mt-radius-2xl: 24px;
+  --mt-radius-full: 9999px;
+  --mt-shadow-xs: 0 1px 2px rgb(11 15 24 / 0.06);
+  --mt-shadow-sm: 0 1px 3px rgb(11 15 24 / 0.06), 0 1px 2px rgb(11 15 24 / 0.04);
+  --mt-shadow-md: 0 4px 12px -2px rgb(11 15 24 / 0.08), 0 2px 4px -1px rgb(11 15 24 / 0.04);
+  --mt-shadow-lg: 0 16px 32px -8px rgb(11 15 24 / 0.12), 0 4px 8px -2px rgb(11 15 24 / 0.06);
+  --mt-bg-page: #FFFFFF; /* Latar halaman utama (dashboard mahasiswa, detail) */
+  --mt-bg-page-alt: #F5F7FA; /* Latar abu sangat muda area publik/mahasiswa (krem dihapus revisi 23 Okt) */
+  --mt-bg-surface: #FFFFFF; /* Kartu, panel, tabel */
+  --mt-bg-surface-raised: #FFFFFF; /* Permukaan melayang: dropdown, popover, modal */
+  --mt-bg-surface-sunken: #F5F7FA; /* Area cekung: header tabel, sel input nonaktif, kanvas admin */
+  --mt-bg-overlay: rgb(21 34 79 / 0.56); /* Scrim di belakang modal & drawer */
+  --mt-bg-hero: #F3F7FF; /* Latar hero beranda publik (primer biru mati, sangat muda) */
+  --mt-bg-footer: #15224F; /* Footer & logo mark (warna primer: biru mati #15224F) */
+  --mt-bg-sidebar: #15224F; /* Sidebar admin */
+  --mt-bg-sidebar-item-active: #354972; /* Item menu aktif di sidebar admin */
+  --mt-bg-header-admin: #FFFFFF; /* Topbar admin */
+  --mt-bg-hover: #F5F7FA; /* Hover baris tabel & item daftar netral */
+  --mt-bg-selected: #F3F7FF; /* Baris/item terpilih (bulk select) */
+  --mt-text-primary: #30363F; /* Teks isi utama */
+  --mt-text-secondary: #444B56; /* Teks pendukung, meta */
+  --mt-text-muted: #5C6470; /* Placeholder, keterangan kecil, timestamp */
+  --mt-text-disabled: #AAB1BE; /* Teks kontrol nonaktif (tidak wajib lolos kontras) */
+  --mt-text-inverse: #FFFFFF; /* Teks di latar gelap (footer, tooltip) */
+  --mt-text-heading: #15224F; /* Judul H1–H4 */
+  --mt-text-heading-display: #15224F; /* Judul display hero & Jurnal Kampus (serif) */
+  --mt-text-link: #354972; /* Tautan teks */
+  --mt-text-link-hover: #15224F; /* Tautan saat hover */
+  --mt-text-on-brand: #FFFFFF; /* Teks di atas tombol primary (biru) */
+  --mt-text-on-accent: #FFFFFF; /* Teks di atas maroon */
+  --mt-text-on-sidebar: #F3F7FF; /* Teks menu sidebar admin */
+  --mt-text-on-sidebar-muted: #B3C8F1; /* Label grup & ikon sidebar */
+  --mt-text-on-footer-muted: #B3C8F1; /* Judul kolom & teks kecil di footer */
+  --mt-border-footer: #354972; /* Garis pemisah di footer */
+  --mt-border-default: #D9DEE7; /* Garis kartu & pembatas */
+  --mt-border-subtle: #EBEEF4; /* Garis sangat halus, pembatas baris tabel */
+  --mt-border-strong: #AAB1BE; /* Garis penekanan, outline tombol sekunder */
+  --mt-border-divider: #D9DEE7; /* Pembatas section */
+  --mt-border-input: #79818E; /* Garis input (≥ 3:1 terhadap latar) */
+  --mt-border-input-hover: #5C6470; /* Garis input saat hover */
+  --mt-border-input-error: #B71824; /* Garis input saat error */
+  --mt-border-focus: #4B6291; /* Cincin fokus keyboard 2px + offset 2px */
+  --mt-action-primary: #15224F; /* Aksi utama — warna primer biru mati #15224F (satu-satunya warna tombol) */
+  --mt-action-primary-hover: #354972; /* Hover aksi utama */
+  --mt-action-primary-pressed: #253C6D; /* Ditekan */
+  --mt-action-primary-disabled: #D9DEE7; /* Aksi nonaktif */
+  --mt-action-primary-subtle: #F3F7FF; /* Latar lembut aksi utama (tab aktif, chip filter aktif) */
+  --mt-action-primary-subtle-text: #253C6D; /* Teks di latar lembut aksi utama */
+  --mt-action-secondary: #FFFFFF; /* Tombol sekunder (outline) */
+  --mt-action-secondary-hover: #F5F7FA; /* Hover tombol sekunder */
+  --mt-action-secondary-border: #C1C8D3; /* Garis tombol sekunder */
+  --mt-action-secondary-text: #15224F; /* Teks tombol sekunder */
+  --mt-action-accent: #6F1D34; /* Warna sekunder (maroon) = PENANDA, bukan tombol: menu aktif, eyebrow, blok tanggal, angka sorotan */
+  --mt-action-accent-hover: #5B1B2C; /* Hover CTA maroon */
+  --mt-action-accent-pressed: #400A1A; /* Ditekan */
+  --mt-action-accent-subtle: #FEF4F5; /* Latar lembut maroon (sorotan, "Pendaftaran ditutup 3 hari lagi") */
+  --mt-action-accent-subtle-text: #6F1D34; /* Teks di latar lembut maroon; eyebrow */
+  --mt-action-ghost-hover: #EBEEF4; /* Hover tombol ghost/ikon */
+  --mt-action-ghost-text: #5C6470; /* Teks tombol ghost */
+  --mt-action-destructive: #B71824; /* Aksi merusak (hapus, batalkan transaksi) */
+  --mt-action-destructive-hover: #8F0214; /* Hover destruktif */
+  --mt-action-destructive-subtle: #FFF4F3; /* Latar lembut destruktif */
+  --mt-text-on-destructive: #FFFFFF; /* Teks di tombol destruktif */
+  --mt-status-success-bg: #E8FDED; /* Latar badge/alert success */
+  --mt-status-success-border: #B6EEC4; /* Garis badge/alert success */
+  --mt-status-success-text: #025A2B; /* Teks badge/alert success */
+  --mt-status-success-icon: #2A9754; /* Ikon/titik success */
+  --mt-status-success-solid: #05773B; /* Badge solid success (status paling mendesak) */
+  --mt-status-success-on-solid: #FFFFFF; /* Teks di badge solid success */
+  --mt-status-warning-bg: #FFF5E9; /* Latar badge/alert warning */
+  --mt-status-warning-border: #FFD7A0; /* Garis badge/alert warning */
+  --mt-status-warning-text: #654201; /* Teks badge/alert warning */
+  --mt-status-warning-icon: #AB7302; /* Ikon/titik warning */
+  --mt-status-warning-solid: #E4A33C; /* Badge solid warning (status paling mendesak) */
+  --mt-status-warning-on-solid: #15224F; /* Teks di badge solid warning */
+  --mt-status-danger-bg: #FFF4F3; /* Latar badge/alert danger */
+  --mt-status-danger-border: #FED2CD; /* Garis badge/alert danger */
+  --mt-status-danger-text: #8F0214; /* Teks badge/alert danger */
+  --mt-status-danger-icon: #DB4241; /* Ikon/titik danger */
+  --mt-status-danger-solid: #B71824; /* Badge solid danger (status paling mendesak) */
+  --mt-status-danger-on-solid: #FFFFFF; /* Teks di badge solid danger */
+  --mt-status-info-bg: #EEF9FF; /* Latar badge/alert info */
+  --mt-status-info-border: #B9E6FE; /* Garis badge/alert info */
+  --mt-status-info-text: #03516F; /* Teks badge/alert info */
+  --mt-status-info-icon: #0C8BBB; /* Ikon/titik info */
+  --mt-status-info-solid: #006C93; /* Badge solid info (status paling mendesak) */
+  --mt-status-info-on-solid: #FFFFFF; /* Teks di badge solid info */
+  --mt-status-neutral-bg: #F5F7FA; /* Latar badge/alert neutral */
+  --mt-status-neutral-border: #D9DEE7; /* Garis badge/alert neutral */
+  --mt-status-neutral-text: #444B56; /* Teks badge/alert neutral */
+  --mt-status-neutral-icon: #79818E; /* Ikon/titik neutral */
+  --mt-status-neutral-solid: #5C6470; /* Badge solid neutral (status paling mendesak) */
+  --mt-status-neutral-on-solid: #FFFFFF; /* Teks di badge solid neutral */
+  --mt-status-brand-bg: #F3F7FF; /* Latar badge/alert brand */
+  --mt-status-brand-border: #CEDFFE; /* Garis badge/alert brand */
+  --mt-status-brand-text: #354972; /* Teks badge/alert brand */
+  --mt-status-brand-icon: #6780B1; /* Ikon/titik brand */
+  --mt-status-brand-solid: #4B6291; /* Badge solid brand (status paling mendesak) */
+  --mt-status-brand-on-solid: #FFFFFF; /* Teks di badge solid brand */
+  --mt-status-accent-bg: #FFF4EE; /* Latar badge/alert accent */
+  --mt-status-accent-border: #FFD4BA; /* Garis badge/alert accent */
+  --mt-status-accent-text: #803717; /* Teks badge/alert accent */
+  --mt-status-accent-icon: #C55F1D; /* Ikon/titik accent */
+  --mt-status-accent-solid: #F2842F; /* Badge solid accent (status paling mendesak) */
+  --mt-status-accent-on-solid: #15224F; /* Teks di badge solid accent */
+  --mt-misc-skeleton: #EBEEF4; /* Blok skeleton loading */
+  --mt-misc-photo-placeholder: #EBEEF4; /* Tempat foto (placeholder): beda dari latar halaman abu & putih */
+  --mt-misc-skeleton-shine: #F5F7FA; /* Kilau animasi skeleton */
+  --mt-misc-selection: #E5EEFF; /* Seleksi teks */
+  --mt-misc-highlight: #FFEBD0; /* Sorotan hasil pencarian (<mark>) */
+  --mt-misc-scrollbar-thumb: #C1C8D3; /* Scrollbar */
+  --mt-misc-scrollbar-track: #F5F7FA; /* Jalur scrollbar */
+  --mt-misc-calendar-today: #15224F; /* Lingkaran tanggal hari ini */
+  --mt-misc-calendar-today-text: #FFFFFF; /* Angka tanggal hari ini */
+  --mt-misc-calendar-weekend: #F5F7FA; /* Kolom Sabtu–Minggu */
+  --mt-misc-calendar-event-dot: #C55F1D; /* Titik ada acara */
+  --mt-misc-avatar-bg: #E6EEFE; /* Avatar inisial (tanpa foto) */
+  --mt-misc-avatar-text: #30497D; /* Inisial avatar */
+  --mt-misc-unread-dot: #C55F1D; /* Titik notifikasi belum dibaca */
+  --mt-misc-qr-bg: #FFFFFF; /* Latar QR (selalu putih agar terbaca pemindai) */
+  --mt-misc-qr-fg: #15224F; /* Modul QR */
+  --mt-misc-toast-bg: #30363F; /* Toast */
+  --mt-misc-toast-text: #FFFFFF; /* Teks toast */
+  --mt-misc-tooltip-bg: #30363F; /* Tooltip */
+  --mt-misc-tooltip-text: #FFFFFF; /* Teks tooltip */
+  --mt-misc-kbd-bg: #EBEEF4; /* Tombol pintasan (Ctrl K) */
+  --mt-chart-seri-1: #3D5BB8; /* Seri chart ke-1 */
+  --mt-chart-seri-2: #CB6620; /* Seri chart ke-2 */
+  --mt-chart-seri-3: #079A94; /* Seri chart ke-3 */
+  --mt-chart-seri-4: #AD65BE; /* Seri chart ke-4 */
+  --mt-chart-seri-5: #4F9B3E; /* Seri chart ke-5 */
+  --mt-chart-seri-6: #A97F05; /* Seri chart ke-6 */
+  --mt-chart-seri-7: #CC5A82; /* Seri chart ke-7 */
+  --mt-chart-seri-8: #0993C1; /* Seri chart ke-8 */
+  --mt-chart-positif: #2A9754; /* Arus kas masuk / nilai naik */
+  --mt-chart-negatif: #DB4241; /* Arus kas keluar / nilai turun */
+  --mt-chart-grid: #EBEEF4; /* Garis bantu chart */
+  --mt-chart-axis: #5C6470; /* Label sumbu */
+  --mt-chart-tooltip-bg: #30363F; /* Tooltip chart */
+  --mt-kategori-seni-bg: #FEEAF2; /* Latar tag Seni & Budaya */
+  --mt-kategori-seni-text: #7A2B56; /* Teks tag Seni & Budaya */
+  --mt-kategori-seni-dot: #C65B93; /* Titik/ikon Seni & Budaya */
+  --mt-kategori-olahraga-bg: #E2F7E2; /* Latar tag Olahraga */
+  --mt-kategori-olahraga-text: #135D1D; /* Teks tag Olahraga */
+  --mt-kategori-olahraga-dot: #409D48; /* Titik/ikon Olahraga */
+  --mt-kategori-akademik-bg: #E7F1FF; /* Latar tag Penalaran */
+  --mt-kategori-akademik-text: #154D8C; /* Teks tag Penalaran */
+  --mt-kategori-akademik-dot: #4087DE; /* Titik/ikon Penalaran */
+  --mt-kategori-keagamaan-bg: #D7F8F5; /* Latar tag Kerohanian */
+  --mt-kategori-keagamaan-text: #025956; /* Teks tag Kerohanian */
+  --mt-kategori-keagamaan-dot: #079A94; /* Titik/ikon Kerohanian */
+  --mt-kategori-sosial-bg: #FFEDD9; /* Latar tag Sosial */
+  --mt-kategori-sosial-text: #6C4302; /* Teks tag Sosial */
+  --mt-kategori-sosial-dot: #B87501; /* Titik/ikon Sosial */
+  --mt-kategori-teknologi-bg: #EFEEFF; /* Latar tag Teknologi */
+  --mt-kategori-teknologi-text: #4E3E89; /* Teks tag Teknologi */
+  --mt-kategori-teknologi-dot: #8673D9; /* Titik/ikon Teknologi */
+  --mt-kategori-kewirausahaan-bg: #FFEBE5; /* Latar tag Kewirausahaan */
+  --mt-kategori-kewirausahaan-text: #81300F; /* Teks tag Kewirausahaan */
+  --mt-kategori-kewirausahaan-dot: #CF6139; /* Titik/ikon Kewirausahaan */
+  --mt-kategori-himpunan-bg: #DFF4FF; /* Latar tag Himpunan / HIMA */
+  --mt-kategori-himpunan-text: #045571; /* Teks tag Himpunan / HIMA */
+  --mt-kategori-himpunan-dot: #0993C1; /* Titik/ikon Himpunan / HIMA */
+  --mt-domain-keanggotaan-aktif-bg: var(--mt-status-success-bg);
+  --mt-domain-keanggotaan-aktif-text: var(--mt-status-success-text);
+  --mt-domain-keanggotaan-aktif-border: var(--mt-status-success-border);
+  --mt-domain-keanggotaan-aktif-icon: var(--mt-status-success-icon);
+  --mt-domain-keanggotaan-nonaktif-bg: var(--mt-status-neutral-bg);
+  --mt-domain-keanggotaan-nonaktif-text: var(--mt-status-neutral-text);
+  --mt-domain-keanggotaan-nonaktif-border: var(--mt-status-neutral-border);
+  --mt-domain-keanggotaan-nonaktif-icon: var(--mt-status-neutral-icon);
+  --mt-domain-keanggotaan-alumni-bg: var(--mt-status-brand-bg);
+  --mt-domain-keanggotaan-alumni-text: var(--mt-status-brand-text);
+  --mt-domain-keanggotaan-alumni-border: var(--mt-status-brand-border);
+  --mt-domain-keanggotaan-alumni-icon: var(--mt-status-brand-icon);
+  --mt-domain-keanggotaan-menunggu-bg: var(--mt-status-warning-bg);
+  --mt-domain-keanggotaan-menunggu-text: var(--mt-status-warning-text);
+  --mt-domain-keanggotaan-menunggu-border: var(--mt-status-warning-border);
+  --mt-domain-keanggotaan-menunggu-icon: var(--mt-status-warning-icon);
+  --mt-domain-iuran-lunas-bg: var(--mt-status-success-bg);
+  --mt-domain-iuran-lunas-text: var(--mt-status-success-text);
+  --mt-domain-iuran-lunas-border: var(--mt-status-success-border);
+  --mt-domain-iuran-lunas-icon: var(--mt-status-success-icon);
+  --mt-domain-iuran-belum-bg: var(--mt-status-danger-bg);
+  --mt-domain-iuran-belum-text: var(--mt-status-danger-text);
+  --mt-domain-iuran-belum-border: var(--mt-status-danger-border);
+  --mt-domain-iuran-belum-icon: var(--mt-status-danger-icon);
+  --mt-domain-iuran-sebagian-bg: var(--mt-status-warning-bg);
+  --mt-domain-iuran-sebagian-text: var(--mt-status-warning-text);
+  --mt-domain-iuran-sebagian-border: var(--mt-status-warning-border);
+  --mt-domain-iuran-sebagian-icon: var(--mt-status-warning-icon);
+  --mt-domain-iuran-menunggu-verifikasi-bg: var(--mt-status-info-bg);
+  --mt-domain-iuran-menunggu-verifikasi-text: var(--mt-status-info-text);
+  --mt-domain-iuran-menunggu-verifikasi-border: var(--mt-status-info-border);
+  --mt-domain-iuran-menunggu-verifikasi-icon: var(--mt-status-info-icon);
+  --mt-domain-iuran-ditolak-bg: var(--mt-status-danger-solid);
+  --mt-domain-iuran-ditolak-text: var(--mt-status-danger-on-solid);
+  --mt-domain-iuran-ditolak-border: var(--mt-status-danger-solid);
+  --mt-domain-iuran-ditolak-icon: var(--mt-status-danger-on-solid);
+  --mt-domain-aset-tersedia-bg: var(--mt-status-success-bg);
+  --mt-domain-aset-tersedia-text: var(--mt-status-success-text);
+  --mt-domain-aset-tersedia-border: var(--mt-status-success-border);
+  --mt-domain-aset-tersedia-icon: var(--mt-status-success-icon);
+  --mt-domain-aset-dipinjam-bg: var(--mt-status-info-bg);
+  --mt-domain-aset-dipinjam-text: var(--mt-status-info-text);
+  --mt-domain-aset-dipinjam-border: var(--mt-status-info-border);
+  --mt-domain-aset-dipinjam-icon: var(--mt-status-info-icon);
+  --mt-domain-aset-rusak-bg: var(--mt-status-warning-bg);
+  --mt-domain-aset-rusak-text: var(--mt-status-warning-text);
+  --mt-domain-aset-rusak-border: var(--mt-status-warning-border);
+  --mt-domain-aset-rusak-icon: var(--mt-status-warning-icon);
+  --mt-domain-aset-hilang-bg: var(--mt-status-danger-bg);
+  --mt-domain-aset-hilang-text: var(--mt-status-danger-text);
+  --mt-domain-aset-hilang-border: var(--mt-status-danger-border);
+  --mt-domain-aset-hilang-icon: var(--mt-status-danger-icon);
+  --mt-domain-kondisi-aset-baik-bg: var(--mt-status-success-bg);
+  --mt-domain-kondisi-aset-baik-text: var(--mt-status-success-text);
+  --mt-domain-kondisi-aset-baik-border: var(--mt-status-success-border);
+  --mt-domain-kondisi-aset-baik-icon: var(--mt-status-success-icon);
+  --mt-domain-kondisi-aset-rusak-ringan-bg: var(--mt-status-warning-bg);
+  --mt-domain-kondisi-aset-rusak-ringan-text: var(--mt-status-warning-text);
+  --mt-domain-kondisi-aset-rusak-ringan-border: var(--mt-status-warning-border);
+  --mt-domain-kondisi-aset-rusak-ringan-icon: var(--mt-status-warning-icon);
+  --mt-domain-kondisi-aset-rusak-berat-bg: var(--mt-status-danger-bg);
+  --mt-domain-kondisi-aset-rusak-berat-text: var(--mt-status-danger-text);
+  --mt-domain-kondisi-aset-rusak-berat-border: var(--mt-status-danger-border);
+  --mt-domain-kondisi-aset-rusak-berat-icon: var(--mt-status-danger-icon);
+  --mt-domain-peminjaman-diajukan-bg: var(--mt-status-warning-bg);
+  --mt-domain-peminjaman-diajukan-text: var(--mt-status-warning-text);
+  --mt-domain-peminjaman-diajukan-border: var(--mt-status-warning-border);
+  --mt-domain-peminjaman-diajukan-icon: var(--mt-status-warning-icon);
+  --mt-domain-peminjaman-disetujui-bg: var(--mt-status-info-bg);
+  --mt-domain-peminjaman-disetujui-text: var(--mt-status-info-text);
+  --mt-domain-peminjaman-disetujui-border: var(--mt-status-info-border);
+  --mt-domain-peminjaman-disetujui-icon: var(--mt-status-info-icon);
+  --mt-domain-peminjaman-dipinjam-bg: var(--mt-status-brand-bg);
+  --mt-domain-peminjaman-dipinjam-text: var(--mt-status-brand-text);
+  --mt-domain-peminjaman-dipinjam-border: var(--mt-status-brand-border);
+  --mt-domain-peminjaman-dipinjam-icon: var(--mt-status-brand-icon);
+  --mt-domain-peminjaman-ditolak-bg: var(--mt-status-danger-bg);
+  --mt-domain-peminjaman-ditolak-text: var(--mt-status-danger-text);
+  --mt-domain-peminjaman-ditolak-border: var(--mt-status-danger-border);
+  --mt-domain-peminjaman-ditolak-icon: var(--mt-status-danger-icon);
+  --mt-domain-peminjaman-dikembalikan-bg: var(--mt-status-success-bg);
+  --mt-domain-peminjaman-dikembalikan-text: var(--mt-status-success-text);
+  --mt-domain-peminjaman-dikembalikan-border: var(--mt-status-success-border);
+  --mt-domain-peminjaman-dikembalikan-icon: var(--mt-status-success-icon);
+  --mt-domain-peminjaman-terlambat-bg: var(--mt-status-danger-solid);
+  --mt-domain-peminjaman-terlambat-text: var(--mt-status-danger-on-solid);
+  --mt-domain-peminjaman-terlambat-border: var(--mt-status-danger-solid);
+  --mt-domain-peminjaman-terlambat-icon: var(--mt-status-danger-on-solid);
+  --mt-domain-dokumen-privat-bg: var(--mt-status-neutral-solid);
+  --mt-domain-dokumen-privat-text: var(--mt-status-neutral-on-solid);
+  --mt-domain-dokumen-privat-border: var(--mt-status-neutral-solid);
+  --mt-domain-dokumen-privat-icon: var(--mt-status-neutral-on-solid);
+  --mt-domain-dokumen-internal-bg: var(--mt-status-brand-bg);
+  --mt-domain-dokumen-internal-text: var(--mt-status-brand-text);
+  --mt-domain-dokumen-internal-border: var(--mt-status-brand-border);
+  --mt-domain-dokumen-internal-icon: var(--mt-status-brand-icon);
+  --mt-domain-dokumen-publik-bg: var(--mt-status-success-bg);
+  --mt-domain-dokumen-publik-text: var(--mt-status-success-text);
+  --mt-domain-dokumen-publik-border: var(--mt-status-success-border);
+  --mt-domain-dokumen-publik-icon: var(--mt-status-success-icon);
+  --mt-domain-visibilitas-acara-publik-bg: var(--mt-status-accent-bg);
+  --mt-domain-visibilitas-acara-publik-text: var(--mt-status-accent-text);
+  --mt-domain-visibilitas-acara-publik-border: var(--mt-status-accent-border);
+  --mt-domain-visibilitas-acara-publik-icon: var(--mt-status-accent-icon);
+  --mt-domain-visibilitas-acara-internal-bg: var(--mt-status-neutral-bg);
+  --mt-domain-visibilitas-acara-internal-text: var(--mt-status-neutral-text);
+  --mt-domain-visibilitas-acara-internal-border: var(--mt-status-neutral-border);
+  --mt-domain-visibilitas-acara-internal-icon: var(--mt-status-neutral-icon);
+  --mt-domain-waktu-acara-akan-datang-bg: var(--mt-status-info-bg);
+  --mt-domain-waktu-acara-akan-datang-text: var(--mt-status-info-text);
+  --mt-domain-waktu-acara-akan-datang-border: var(--mt-status-info-border);
+  --mt-domain-waktu-acara-akan-datang-icon: var(--mt-status-info-icon);
+  --mt-domain-waktu-acara-berlangsung-bg: var(--mt-status-success-solid);
+  --mt-domain-waktu-acara-berlangsung-text: var(--mt-status-success-on-solid);
+  --mt-domain-waktu-acara-berlangsung-border: var(--mt-status-success-solid);
+  --mt-domain-waktu-acara-berlangsung-icon: var(--mt-status-success-on-solid);
+  --mt-domain-waktu-acara-selesai-bg: var(--mt-status-neutral-bg);
+  --mt-domain-waktu-acara-selesai-text: var(--mt-status-neutral-text);
+  --mt-domain-waktu-acara-selesai-border: var(--mt-status-neutral-border);
+  --mt-domain-waktu-acara-selesai-icon: var(--mt-status-neutral-icon);
+  --mt-domain-waktu-acara-dibatalkan-bg: var(--mt-status-danger-bg);
+  --mt-domain-waktu-acara-dibatalkan-text: var(--mt-status-danger-text);
+  --mt-domain-waktu-acara-dibatalkan-border: var(--mt-status-danger-border);
+  --mt-domain-waktu-acara-dibatalkan-icon: var(--mt-status-danger-icon);
+  --mt-domain-rsvp-terdaftar-bg: var(--mt-status-brand-bg);
+  --mt-domain-rsvp-terdaftar-text: var(--mt-status-brand-text);
+  --mt-domain-rsvp-terdaftar-border: var(--mt-status-brand-border);
+  --mt-domain-rsvp-terdaftar-icon: var(--mt-status-brand-icon);
+  --mt-domain-rsvp-hadir-bg: var(--mt-status-success-bg);
+  --mt-domain-rsvp-hadir-text: var(--mt-status-success-text);
+  --mt-domain-rsvp-hadir-border: var(--mt-status-success-border);
+  --mt-domain-rsvp-hadir-icon: var(--mt-status-success-icon);
+  --mt-domain-rsvp-tidak-hadir-bg: var(--mt-status-danger-bg);
+  --mt-domain-rsvp-tidak-hadir-text: var(--mt-status-danger-text);
+  --mt-domain-rsvp-tidak-hadir-border: var(--mt-status-danger-border);
+  --mt-domain-rsvp-tidak-hadir-icon: var(--mt-status-danger-icon);
+  --mt-domain-rsvp-ragu-bg: var(--mt-status-warning-bg);
+  --mt-domain-rsvp-ragu-text: var(--mt-status-warning-text);
+  --mt-domain-rsvp-ragu-border: var(--mt-status-warning-border);
+  --mt-domain-rsvp-ragu-icon: var(--mt-status-warning-icon);
+  --mt-domain-artikel-draft-bg: var(--mt-status-neutral-bg);
+  --mt-domain-artikel-draft-text: var(--mt-status-neutral-text);
+  --mt-domain-artikel-draft-border: var(--mt-status-neutral-border);
+  --mt-domain-artikel-draft-icon: var(--mt-status-neutral-icon);
+  --mt-domain-artikel-review-bg: var(--mt-status-warning-bg);
+  --mt-domain-artikel-review-text: var(--mt-status-warning-text);
+  --mt-domain-artikel-review-border: var(--mt-status-warning-border);
+  --mt-domain-artikel-review-icon: var(--mt-status-warning-icon);
+  --mt-domain-artikel-terjadwal-bg: var(--mt-status-info-bg);
+  --mt-domain-artikel-terjadwal-text: var(--mt-status-info-text);
+  --mt-domain-artikel-terjadwal-border: var(--mt-status-info-border);
+  --mt-domain-artikel-terjadwal-icon: var(--mt-status-info-icon);
+  --mt-domain-artikel-terbit-bg: var(--mt-status-success-bg);
+  --mt-domain-artikel-terbit-text: var(--mt-status-success-text);
+  --mt-domain-artikel-terbit-border: var(--mt-status-success-border);
+  --mt-domain-artikel-terbit-icon: var(--mt-status-success-icon);
+  --mt-domain-organisasi-terverifikasi-bg: var(--mt-status-success-bg);
+  --mt-domain-organisasi-terverifikasi-text: var(--mt-status-success-text);
+  --mt-domain-organisasi-terverifikasi-border: var(--mt-status-success-border);
+  --mt-domain-organisasi-terverifikasi-icon: var(--mt-status-success-icon);
+  --mt-domain-organisasi-belum-terverifikasi-bg: var(--mt-status-neutral-bg);
+  --mt-domain-organisasi-belum-terverifikasi-text: var(--mt-status-neutral-text);
+  --mt-domain-organisasi-belum-terverifikasi-border: var(--mt-status-neutral-border);
+  --mt-domain-organisasi-belum-terverifikasi-icon: var(--mt-status-neutral-icon);
+  --mt-domain-organisasi-dibekukan-bg: var(--mt-status-warning-bg);
+  --mt-domain-organisasi-dibekukan-text: var(--mt-status-warning-text);
+  --mt-domain-organisasi-dibekukan-border: var(--mt-status-warning-border);
+  --mt-domain-organisasi-dibekukan-icon: var(--mt-status-warning-icon);
+  --mt-domain-organisasi-nonaktif-bg: var(--mt-status-neutral-solid);
+  --mt-domain-organisasi-nonaktif-text: var(--mt-status-neutral-on-solid);
+  --mt-domain-organisasi-nonaktif-border: var(--mt-status-neutral-solid);
+  --mt-domain-organisasi-nonaktif-icon: var(--mt-status-neutral-on-solid);
+  --mt-domain-pengajuan-organisasi-diajukan-bg: var(--mt-status-warning-bg);
+  --mt-domain-pengajuan-organisasi-diajukan-text: var(--mt-status-warning-text);
+  --mt-domain-pengajuan-organisasi-diajukan-border: var(--mt-status-warning-border);
+  --mt-domain-pengajuan-organisasi-diajukan-icon: var(--mt-status-warning-icon);
+  --mt-domain-pengajuan-organisasi-revisi-bg: var(--mt-status-accent-bg);
+  --mt-domain-pengajuan-organisasi-revisi-text: var(--mt-status-accent-text);
+  --mt-domain-pengajuan-organisasi-revisi-border: var(--mt-status-accent-border);
+  --mt-domain-pengajuan-organisasi-revisi-icon: var(--mt-status-accent-icon);
+  --mt-domain-pengajuan-organisasi-disetujui-bg: var(--mt-status-success-bg);
+  --mt-domain-pengajuan-organisasi-disetujui-text: var(--mt-status-success-text);
+  --mt-domain-pengajuan-organisasi-disetujui-border: var(--mt-status-success-border);
+  --mt-domain-pengajuan-organisasi-disetujui-icon: var(--mt-status-success-icon);
+  --mt-domain-pengajuan-organisasi-ditolak-bg: var(--mt-status-danger-bg);
+  --mt-domain-pengajuan-organisasi-ditolak-text: var(--mt-status-danger-text);
+  --mt-domain-pengajuan-organisasi-ditolak-border: var(--mt-status-danger-border);
+  --mt-domain-pengajuan-organisasi-ditolak-icon: var(--mt-status-danger-icon);
+  --mt-domain-transaksi-pemasukan-bg: var(--mt-status-success-bg);
+  --mt-domain-transaksi-pemasukan-text: var(--mt-status-success-text);
+  --mt-domain-transaksi-pemasukan-border: var(--mt-status-success-border);
+  --mt-domain-transaksi-pemasukan-icon: var(--mt-status-success-icon);
+  --mt-domain-transaksi-pengeluaran-bg: var(--mt-status-danger-bg);
+  --mt-domain-transaksi-pengeluaran-text: var(--mt-status-danger-text);
+  --mt-domain-transaksi-pengeluaran-border: var(--mt-status-danger-border);
+  --mt-domain-transaksi-pengeluaran-icon: var(--mt-status-danger-icon);
+  --mt-domain-transaksi-dibatalkan-bg: var(--mt-status-neutral-bg);
+  --mt-domain-transaksi-dibatalkan-text: var(--mt-status-neutral-text);
+  --mt-domain-transaksi-dibatalkan-border: var(--mt-status-neutral-border);
+  --mt-domain-transaksi-dibatalkan-icon: var(--mt-status-neutral-icon);
+  --mt-domain-komentar-menunggu-bg: var(--mt-status-warning-bg);
+  --mt-domain-komentar-menunggu-text: var(--mt-status-warning-text);
+  --mt-domain-komentar-menunggu-border: var(--mt-status-warning-border);
+  --mt-domain-komentar-menunggu-icon: var(--mt-status-warning-icon);
+  --mt-domain-komentar-disetujui-bg: var(--mt-status-success-bg);
+  --mt-domain-komentar-disetujui-text: var(--mt-status-success-text);
+  --mt-domain-komentar-disetujui-border: var(--mt-status-success-border);
+  --mt-domain-komentar-disetujui-icon: var(--mt-status-success-icon);
+  --mt-domain-komentar-spam-bg: var(--mt-status-danger-bg);
+  --mt-domain-komentar-spam-text: var(--mt-status-danger-text);
+  --mt-domain-komentar-spam-border: var(--mt-status-danger-border);
+  --mt-domain-komentar-spam-icon: var(--mt-status-danger-icon);
+  --mt-domain-notifikasi-antri-bg: var(--mt-status-neutral-bg);
+  --mt-domain-notifikasi-antri-text: var(--mt-status-neutral-text);
+  --mt-domain-notifikasi-antri-border: var(--mt-status-neutral-border);
+  --mt-domain-notifikasi-antri-icon: var(--mt-status-neutral-icon);
+  --mt-domain-notifikasi-terkirim-bg: var(--mt-status-success-bg);
+  --mt-domain-notifikasi-terkirim-text: var(--mt-status-success-text);
+  --mt-domain-notifikasi-terkirim-border: var(--mt-status-success-border);
+  --mt-domain-notifikasi-terkirim-icon: var(--mt-status-success-icon);
+  --mt-domain-notifikasi-gagal-bg: var(--mt-status-danger-bg);
+  --mt-domain-notifikasi-gagal-text: var(--mt-status-danger-text);
+  --mt-domain-notifikasi-gagal-border: var(--mt-status-danger-border);
+  --mt-domain-notifikasi-gagal-icon: var(--mt-status-danger-icon);
+  --mt-domain-prioritas-p0-bg: var(--mt-status-danger-bg);
+  --mt-domain-prioritas-p0-text: var(--mt-status-danger-text);
+  --mt-domain-prioritas-p0-border: var(--mt-status-danger-border);
+  --mt-domain-prioritas-p0-icon: var(--mt-status-danger-icon);
+  --mt-domain-prioritas-p1-bg: var(--mt-status-warning-bg);
+  --mt-domain-prioritas-p1-text: var(--mt-status-warning-text);
+  --mt-domain-prioritas-p1-border: var(--mt-status-warning-border);
+  --mt-domain-prioritas-p1-icon: var(--mt-status-warning-icon);
+  --mt-domain-prioritas-p2-bg: var(--mt-status-neutral-bg);
+  --mt-domain-prioritas-p2-text: var(--mt-status-neutral-text);
+  --mt-domain-prioritas-p2-border: var(--mt-status-neutral-border);
+  --mt-domain-prioritas-p2-icon: var(--mt-status-neutral-icon);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --mt-bg-page: #1D2229;
+  --mt-bg-page-alt: #0B0F18;
+  --mt-bg-surface: #30363F;
+  --mt-bg-surface-raised: #444B56;
+  --mt-bg-surface-sunken: #0B0F18;
+  --mt-bg-overlay: rgb(11 15 24 / 0.72);
+  --mt-bg-hero: #15224F;
+  --mt-bg-footer: #0B0F18;
+  --mt-bg-sidebar: #0B0F18;
+  --mt-bg-sidebar-item-active: #444B56;
+  --mt-bg-header-admin: #30363F;
+  --mt-bg-hover: #444B56;
+  --mt-bg-selected: #141A4E;
+  --mt-text-primary: #F5F7FA;
+  --mt-text-secondary: #D9DEE7;
+  --mt-text-muted: #C1C8D3;
+  --mt-text-disabled: #79818E;
+  --mt-text-inverse: #F5F7FA;
+  --mt-text-heading: #F5F7FA;
+  --mt-text-heading-display: #FFFFFF;
+  --mt-text-link: #B4C5FE;
+  --mt-text-link-hover: #D3DDFE;
+  --mt-text-on-brand: #0B0F18;
+  --mt-text-on-accent: #0B0F18;
+  --mt-text-on-sidebar: #EBEEF4;
+  --mt-text-on-sidebar-muted: #AAB1BE;
+  --mt-text-on-footer-muted: #C1C8D3;
+  --mt-border-footer: #444B56;
+  --mt-border-default: #5C6470;
+  --mt-border-subtle: #444B56;
+  --mt-border-strong: #979FAD;
+  --mt-border-divider: #5C6470;
+  --mt-border-input: #979FAD;
+  --mt-border-input-hover: #AAB1BE;
+  --mt-border-input-error: #FF8A82;
+  --mt-border-focus: #B4C5FE;
+  --mt-action-primary: #96ACFE;
+  --mt-action-primary-hover: #B4C5FE;
+  --mt-action-primary-pressed: #D3DDFE;
+  --mt-action-primary-disabled: #444B56;
+  --mt-action-primary-subtle: #141A4E;
+  --mt-action-primary-subtle-text: #D3DDFE;
+  --mt-action-secondary: #30363F;
+  --mt-action-secondary-hover: #444B56;
+  --mt-action-secondary-border: #79818E;
+  --mt-action-secondary-text: #F5F7FA;
+  --mt-action-accent: #FBAFBC;
+  --mt-action-accent-hover: #FED0D7;
+  --mt-action-accent-pressed: #FEE7EA;
+  --mt-action-accent-subtle: #400A1A;
+  --mt-action-accent-subtle-text: #FED0D7;
+  --mt-action-ghost-hover: #444B56;
+  --mt-action-ghost-text: #D9DEE7;
+  --mt-action-destructive: #FF8A82;
+  --mt-action-destructive-hover: #FFB0A8;
+  --mt-action-destructive-subtle: #470005;
+  --mt-text-on-destructive: #0B0F18;
+  --mt-status-success-bg: #012A11;
+  --mt-status-success-border: #025A2B;
+  --mt-status-success-text: #B6EEC4;
+  --mt-status-success-icon: #6CC888;
+  --mt-status-success-solid: #6CC888;
+  --mt-status-success-on-solid: #0B0F18;
+  --mt-status-warning-bg: #301D01;
+  --mt-status-warning-border: #654201;
+  --mt-status-warning-text: #FFD7A0;
+  --mt-status-warning-icon: #E4A33C;
+  --mt-status-warning-solid: #E4A33C;
+  --mt-status-warning-on-solid: #0B0F18;
+  --mt-status-danger-bg: #470005;
+  --mt-status-danger-border: #8F0214;
+  --mt-status-danger-text: #FED2CD;
+  --mt-status-danger-icon: #FF8A82;
+  --mt-status-danger-solid: #FF8A82;
+  --mt-status-danger-on-solid: #0B0F18;
+  --mt-status-info-bg: #012535;
+  --mt-status-info-border: #03516F;
+  --mt-status-info-text: #B9E6FE;
+  --mt-status-info-icon: #60BDEB;
+  --mt-status-info-solid: #60BDEB;
+  --mt-status-info-on-solid: #0B0F18;
+  --mt-status-neutral-bg: #1D2229;
+  --mt-status-neutral-border: #444B56;
+  --mt-status-neutral-text: #D9DEE7;
+  --mt-status-neutral-icon: #AAB1BE;
+  --mt-status-neutral-solid: #AAB1BE;
+  --mt-status-neutral-on-solid: #0B0F18;
+  --mt-status-brand-bg: #15224F;
+  --mt-status-brand-border: #354972;
+  --mt-status-brand-text: #CEDFFE;
+  --mt-status-brand-icon: #99B1E1;
+  --mt-status-brand-solid: #99B1E1;
+  --mt-status-brand-on-solid: #0B0F18;
+  --mt-status-accent-bg: #3F1506;
+  --mt-status-accent-border: #803717;
+  --mt-status-accent-text: #FFD4BA;
+  --mt-status-accent-icon: #FA934A;
+  --mt-status-accent-solid: #FA934A;
+  --mt-status-accent-on-solid: #0B0F18;
+  --mt-misc-skeleton: #444B56;
+  --mt-misc-photo-placeholder: #444B56;
+  --mt-misc-skeleton-shine: #5C6470;
+  --mt-misc-selection: #242E6B;
+  --mt-misc-highlight: #4A2F01;
+  --mt-misc-scrollbar-thumb: #79818E;
+  --mt-misc-scrollbar-track: #30363F;
+  --mt-misc-calendar-today: #96ACFE;
+  --mt-misc-calendar-today-text: #0B0F18;
+  --mt-misc-calendar-weekend: #1D2229;
+  --mt-misc-calendar-event-dot: #FA934A;
+  --mt-misc-avatar-bg: #20345C;
+  --mt-misc-avatar-text: #E6EEFE;
+  --mt-misc-unread-dot: #FA934A;
+  --mt-misc-qr-bg: #FFFFFF;
+  --mt-misc-qr-fg: #15224F;
+  --mt-misc-toast-bg: #EBEEF4;
+  --mt-misc-toast-text: #30363F;
+  --mt-misc-tooltip-bg: #EBEEF4;
+  --mt-misc-tooltip-text: #30363F;
+  --mt-misc-kbd-bg: #444B56;
+  --mt-chart-seri-1: #86A7FD;
+  --mt-chart-seri-2: #EC915C;
+  --mt-chart-seri-3: #10C4BC;
+  --mt-chart-seri-4: #CF8FDE;
+  --mt-chart-seri-5: #7DBF6E;
+  --mt-chart-seri-6: #D0A43A;
+  --mt-chart-seri-7: #ED86A7;
+  --mt-chart-seri-8: #3BB9ED;
+  --mt-chart-positif: #6CC888;
+  --mt-chart-negatif: #FF8A82;
+  --mt-chart-grid: #444B56;
+  --mt-chart-axis: #AAB1BE;
+  --mt-chart-tooltip-bg: #EBEEF4;
+  --mt-kategori-seni-bg: #381C2A;
+  --mt-kategori-seni-text: #FABCD8;
+  --mt-kategori-seni-dot: #E181B0;
+  --mt-kategori-olahraga-bg: #152D17;
+  --mt-kategori-olahraga-text: #B1DFB1;
+  --mt-kategori-olahraga-dot: #6DBA70;
+  --mt-kategori-akademik-bg: #15273E;
+  --mt-kategori-akademik-text: #B3D4FF;
+  --mt-kategori-akademik-dot: #6AA7F4;
+  --mt-kategori-keagamaan-bg: #012D2B;
+  --mt-kategori-keagamaan-text: #91E2DC;
+  --mt-kategori-keagamaan-dot: #03BDB6;
+  --mt-kategori-sosial-bg: #362207;
+  --mt-kategori-sosial-text: #F3C898;
+  --mt-kategori-sosial-dot: #D8953D;
+  --mt-kategori-teknologi-bg: #26223D;
+  --mt-kategori-teknologi-text: #D0C9FF;
+  --mt-kategori-teknologi-dot: #A495F0;
+  --mt-kategori-kewirausahaan-bg: #3B1D13;
+  --mt-kategori-kewirausahaan-text: #FFC0AB;
+  --mt-kategori-kewirausahaan-dot: #E98664;
+  --mt-kategori-himpunan-bg: #042B3A;
+  --mt-kategori-himpunan-text: #9ADBFC;
+  --mt-kategori-himpunan-dot: #32B3E6;
+}
+
+@theme inline {
+  --color-bg-page: var(--mt-bg-page);
+  --color-bg-page-alt: var(--mt-bg-page-alt);
+  --color-bg-surface: var(--mt-bg-surface);
+  --color-bg-surface-raised: var(--mt-bg-surface-raised);
+  --color-bg-surface-sunken: var(--mt-bg-surface-sunken);
+  --color-bg-overlay: var(--mt-bg-overlay);
+  --color-bg-hero: var(--mt-bg-hero);
+  --color-bg-footer: var(--mt-bg-footer);
+  --color-bg-sidebar: var(--mt-bg-sidebar);
+  --color-bg-sidebar-item-active: var(--mt-bg-sidebar-item-active);
+  --color-bg-header-admin: var(--mt-bg-header-admin);
+  --color-bg-hover: var(--mt-bg-hover);
+  --color-bg-selected: var(--mt-bg-selected);
+  --color-text-primary: var(--mt-text-primary);
+  --color-text-secondary: var(--mt-text-secondary);
+  --color-text-muted: var(--mt-text-muted);
+  --color-text-disabled: var(--mt-text-disabled);
+  --color-text-inverse: var(--mt-text-inverse);
+  --color-text-heading: var(--mt-text-heading);
+  --color-text-heading-display: var(--mt-text-heading-display);
+  --color-text-link: var(--mt-text-link);
+  --color-text-link-hover: var(--mt-text-link-hover);
+  --color-text-on-brand: var(--mt-text-on-brand);
+  --color-text-on-accent: var(--mt-text-on-accent);
+  --color-text-on-sidebar: var(--mt-text-on-sidebar);
+  --color-text-on-sidebar-muted: var(--mt-text-on-sidebar-muted);
+  --color-text-on-footer-muted: var(--mt-text-on-footer-muted);
+  --color-border-footer: var(--mt-border-footer);
+  --color-border-default: var(--mt-border-default);
+  --color-border-subtle: var(--mt-border-subtle);
+  --color-border-strong: var(--mt-border-strong);
+  --color-border-divider: var(--mt-border-divider);
+  --color-border-input: var(--mt-border-input);
+  --color-border-input-hover: var(--mt-border-input-hover);
+  --color-border-input-error: var(--mt-border-input-error);
+  --color-border-focus: var(--mt-border-focus);
+  --color-action-primary: var(--mt-action-primary);
+  --color-action-primary-hover: var(--mt-action-primary-hover);
+  --color-action-primary-pressed: var(--mt-action-primary-pressed);
+  --color-action-primary-disabled: var(--mt-action-primary-disabled);
+  --color-action-primary-subtle: var(--mt-action-primary-subtle);
+  --color-action-primary-subtle-text: var(--mt-action-primary-subtle-text);
+  --color-action-secondary: var(--mt-action-secondary);
+  --color-action-secondary-hover: var(--mt-action-secondary-hover);
+  --color-action-secondary-border: var(--mt-action-secondary-border);
+  --color-action-secondary-text: var(--mt-action-secondary-text);
+  --color-action-accent: var(--mt-action-accent);
+  --color-action-accent-hover: var(--mt-action-accent-hover);
+  --color-action-accent-pressed: var(--mt-action-accent-pressed);
+  --color-action-accent-subtle: var(--mt-action-accent-subtle);
+  --color-action-accent-subtle-text: var(--mt-action-accent-subtle-text);
+  --color-action-ghost-hover: var(--mt-action-ghost-hover);
+  --color-action-ghost-text: var(--mt-action-ghost-text);
+  --color-action-destructive: var(--mt-action-destructive);
+  --color-action-destructive-hover: var(--mt-action-destructive-hover);
+  --color-action-destructive-subtle: var(--mt-action-destructive-subtle);
+  --color-text-on-destructive: var(--mt-text-on-destructive);
+  --color-status-success-bg: var(--mt-status-success-bg);
+  --color-status-success-border: var(--mt-status-success-border);
+  --color-status-success-text: var(--mt-status-success-text);
+  --color-status-success-icon: var(--mt-status-success-icon);
+  --color-status-success-solid: var(--mt-status-success-solid);
+  --color-status-success-on-solid: var(--mt-status-success-on-solid);
+  --color-status-warning-bg: var(--mt-status-warning-bg);
+  --color-status-warning-border: var(--mt-status-warning-border);
+  --color-status-warning-text: var(--mt-status-warning-text);
+  --color-status-warning-icon: var(--mt-status-warning-icon);
+  --color-status-warning-solid: var(--mt-status-warning-solid);
+  --color-status-warning-on-solid: var(--mt-status-warning-on-solid);
+  --color-status-danger-bg: var(--mt-status-danger-bg);
+  --color-status-danger-border: var(--mt-status-danger-border);
+  --color-status-danger-text: var(--mt-status-danger-text);
+  --color-status-danger-icon: var(--mt-status-danger-icon);
+  --color-status-danger-solid: var(--mt-status-danger-solid);
+  --color-status-danger-on-solid: var(--mt-status-danger-on-solid);
+  --color-status-info-bg: var(--mt-status-info-bg);
+  --color-status-info-border: var(--mt-status-info-border);
+  --color-status-info-text: var(--mt-status-info-text);
+  --color-status-info-icon: var(--mt-status-info-icon);
+  --color-status-info-solid: var(--mt-status-info-solid);
+  --color-status-info-on-solid: var(--mt-status-info-on-solid);
+  --color-status-neutral-bg: var(--mt-status-neutral-bg);
+  --color-status-neutral-border: var(--mt-status-neutral-border);
+  --color-status-neutral-text: var(--mt-status-neutral-text);
+  --color-status-neutral-icon: var(--mt-status-neutral-icon);
+  --color-status-neutral-solid: var(--mt-status-neutral-solid);
+  --color-status-neutral-on-solid: var(--mt-status-neutral-on-solid);
+  --color-status-brand-bg: var(--mt-status-brand-bg);
+  --color-status-brand-border: var(--mt-status-brand-border);
+  --color-status-brand-text: var(--mt-status-brand-text);
+  --color-status-brand-icon: var(--mt-status-brand-icon);
+  --color-status-brand-solid: var(--mt-status-brand-solid);
+  --color-status-brand-on-solid: var(--mt-status-brand-on-solid);
+  --color-status-accent-bg: var(--mt-status-accent-bg);
+  --color-status-accent-border: var(--mt-status-accent-border);
+  --color-status-accent-text: var(--mt-status-accent-text);
+  --color-status-accent-icon: var(--mt-status-accent-icon);
+  --color-status-accent-solid: var(--mt-status-accent-solid);
+  --color-status-accent-on-solid: var(--mt-status-accent-on-solid);
+  --color-misc-skeleton: var(--mt-misc-skeleton);
+  --color-misc-photo-placeholder: var(--mt-misc-photo-placeholder);
+  --color-misc-skeleton-shine: var(--mt-misc-skeleton-shine);
+  --color-misc-selection: var(--mt-misc-selection);
+  --color-misc-highlight: var(--mt-misc-highlight);
+  --color-misc-scrollbar-thumb: var(--mt-misc-scrollbar-thumb);
+  --color-misc-scrollbar-track: var(--mt-misc-scrollbar-track);
+  --color-misc-calendar-today: var(--mt-misc-calendar-today);
+  --color-misc-calendar-today-text: var(--mt-misc-calendar-today-text);
+  --color-misc-calendar-weekend: var(--mt-misc-calendar-weekend);
+  --color-misc-calendar-event-dot: var(--mt-misc-calendar-event-dot);
+  --color-misc-avatar-bg: var(--mt-misc-avatar-bg);
+  --color-misc-avatar-text: var(--mt-misc-avatar-text);
+  --color-misc-unread-dot: var(--mt-misc-unread-dot);
+  --color-misc-qr-bg: var(--mt-misc-qr-bg);
+  --color-misc-qr-fg: var(--mt-misc-qr-fg);
+  --color-misc-toast-bg: var(--mt-misc-toast-bg);
+  --color-misc-toast-text: var(--mt-misc-toast-text);
+  --color-misc-tooltip-bg: var(--mt-misc-tooltip-bg);
+  --color-misc-tooltip-text: var(--mt-misc-tooltip-text);
+  --color-misc-kbd-bg: var(--mt-misc-kbd-bg);
+  --color-chart-seri-1: var(--mt-chart-seri-1);
+  --color-chart-seri-2: var(--mt-chart-seri-2);
+  --color-chart-seri-3: var(--mt-chart-seri-3);
+  --color-chart-seri-4: var(--mt-chart-seri-4);
+  --color-chart-seri-5: var(--mt-chart-seri-5);
+  --color-chart-seri-6: var(--mt-chart-seri-6);
+  --color-chart-seri-7: var(--mt-chart-seri-7);
+  --color-chart-seri-8: var(--mt-chart-seri-8);
+  --color-chart-positif: var(--mt-chart-positif);
+  --color-chart-negatif: var(--mt-chart-negatif);
+  --color-chart-grid: var(--mt-chart-grid);
+  --color-chart-axis: var(--mt-chart-axis);
+  --color-chart-tooltip-bg: var(--mt-chart-tooltip-bg);
+  --color-kategori-seni-bg: var(--mt-kategori-seni-bg);
+  --color-kategori-seni-text: var(--mt-kategori-seni-text);
+  --color-kategori-seni-dot: var(--mt-kategori-seni-dot);
+  --color-kategori-olahraga-bg: var(--mt-kategori-olahraga-bg);
+  --color-kategori-olahraga-text: var(--mt-kategori-olahraga-text);
+  --color-kategori-olahraga-dot: var(--mt-kategori-olahraga-dot);
+  --color-kategori-akademik-bg: var(--mt-kategori-akademik-bg);
+  --color-kategori-akademik-text: var(--mt-kategori-akademik-text);
+  --color-kategori-akademik-dot: var(--mt-kategori-akademik-dot);
+  --color-kategori-keagamaan-bg: var(--mt-kategori-keagamaan-bg);
+  --color-kategori-keagamaan-text: var(--mt-kategori-keagamaan-text);
+  --color-kategori-keagamaan-dot: var(--mt-kategori-keagamaan-dot);
+  --color-kategori-sosial-bg: var(--mt-kategori-sosial-bg);
+  --color-kategori-sosial-text: var(--mt-kategori-sosial-text);
+  --color-kategori-sosial-dot: var(--mt-kategori-sosial-dot);
+  --color-kategori-teknologi-bg: var(--mt-kategori-teknologi-bg);
+  --color-kategori-teknologi-text: var(--mt-kategori-teknologi-text);
+  --color-kategori-teknologi-dot: var(--mt-kategori-teknologi-dot);
+  --color-kategori-kewirausahaan-bg: var(--mt-kategori-kewirausahaan-bg);
+  --color-kategori-kewirausahaan-text: var(--mt-kategori-kewirausahaan-text);
+  --color-kategori-kewirausahaan-dot: var(--mt-kategori-kewirausahaan-dot);
+  --color-kategori-himpunan-bg: var(--mt-kategori-himpunan-bg);
+  --color-kategori-himpunan-text: var(--mt-kategori-himpunan-text);
+  --color-kategori-himpunan-dot: var(--mt-kategori-himpunan-dot);
+  --color-domain-keanggotaan-aktif-bg: var(--mt-domain-keanggotaan-aktif-bg);
+  --color-domain-keanggotaan-aktif-text: var(--mt-domain-keanggotaan-aktif-text);
+  --color-domain-keanggotaan-aktif-border: var(--mt-domain-keanggotaan-aktif-border);
+  --color-domain-keanggotaan-aktif-icon: var(--mt-domain-keanggotaan-aktif-icon);
+  --color-domain-keanggotaan-nonaktif-bg: var(--mt-domain-keanggotaan-nonaktif-bg);
+  --color-domain-keanggotaan-nonaktif-text: var(--mt-domain-keanggotaan-nonaktif-text);
+  --color-domain-keanggotaan-nonaktif-border: var(--mt-domain-keanggotaan-nonaktif-border);
+  --color-domain-keanggotaan-nonaktif-icon: var(--mt-domain-keanggotaan-nonaktif-icon);
+  --color-domain-keanggotaan-alumni-bg: var(--mt-domain-keanggotaan-alumni-bg);
+  --color-domain-keanggotaan-alumni-text: var(--mt-domain-keanggotaan-alumni-text);
+  --color-domain-keanggotaan-alumni-border: var(--mt-domain-keanggotaan-alumni-border);
+  --color-domain-keanggotaan-alumni-icon: var(--mt-domain-keanggotaan-alumni-icon);
+  --color-domain-keanggotaan-menunggu-bg: var(--mt-domain-keanggotaan-menunggu-bg);
+  --color-domain-keanggotaan-menunggu-text: var(--mt-domain-keanggotaan-menunggu-text);
+  --color-domain-keanggotaan-menunggu-border: var(--mt-domain-keanggotaan-menunggu-border);
+  --color-domain-keanggotaan-menunggu-icon: var(--mt-domain-keanggotaan-menunggu-icon);
+  --color-domain-iuran-lunas-bg: var(--mt-domain-iuran-lunas-bg);
+  --color-domain-iuran-lunas-text: var(--mt-domain-iuran-lunas-text);
+  --color-domain-iuran-lunas-border: var(--mt-domain-iuran-lunas-border);
+  --color-domain-iuran-lunas-icon: var(--mt-domain-iuran-lunas-icon);
+  --color-domain-iuran-belum-bg: var(--mt-domain-iuran-belum-bg);
+  --color-domain-iuran-belum-text: var(--mt-domain-iuran-belum-text);
+  --color-domain-iuran-belum-border: var(--mt-domain-iuran-belum-border);
+  --color-domain-iuran-belum-icon: var(--mt-domain-iuran-belum-icon);
+  --color-domain-iuran-sebagian-bg: var(--mt-domain-iuran-sebagian-bg);
+  --color-domain-iuran-sebagian-text: var(--mt-domain-iuran-sebagian-text);
+  --color-domain-iuran-sebagian-border: var(--mt-domain-iuran-sebagian-border);
+  --color-domain-iuran-sebagian-icon: var(--mt-domain-iuran-sebagian-icon);
+  --color-domain-iuran-menunggu-verifikasi-bg: var(--mt-domain-iuran-menunggu-verifikasi-bg);
+  --color-domain-iuran-menunggu-verifikasi-text: var(--mt-domain-iuran-menunggu-verifikasi-text);
+  --color-domain-iuran-menunggu-verifikasi-border: var(--mt-domain-iuran-menunggu-verifikasi-border);
+  --color-domain-iuran-menunggu-verifikasi-icon: var(--mt-domain-iuran-menunggu-verifikasi-icon);
+  --color-domain-iuran-ditolak-bg: var(--mt-domain-iuran-ditolak-bg);
+  --color-domain-iuran-ditolak-text: var(--mt-domain-iuran-ditolak-text);
+  --color-domain-iuran-ditolak-border: var(--mt-domain-iuran-ditolak-border);
+  --color-domain-iuran-ditolak-icon: var(--mt-domain-iuran-ditolak-icon);
+  --color-domain-aset-tersedia-bg: var(--mt-domain-aset-tersedia-bg);
+  --color-domain-aset-tersedia-text: var(--mt-domain-aset-tersedia-text);
+  --color-domain-aset-tersedia-border: var(--mt-domain-aset-tersedia-border);
+  --color-domain-aset-tersedia-icon: var(--mt-domain-aset-tersedia-icon);
+  --color-domain-aset-dipinjam-bg: var(--mt-domain-aset-dipinjam-bg);
+  --color-domain-aset-dipinjam-text: var(--mt-domain-aset-dipinjam-text);
+  --color-domain-aset-dipinjam-border: var(--mt-domain-aset-dipinjam-border);
+  --color-domain-aset-dipinjam-icon: var(--mt-domain-aset-dipinjam-icon);
+  --color-domain-aset-rusak-bg: var(--mt-domain-aset-rusak-bg);
+  --color-domain-aset-rusak-text: var(--mt-domain-aset-rusak-text);
+  --color-domain-aset-rusak-border: var(--mt-domain-aset-rusak-border);
+  --color-domain-aset-rusak-icon: var(--mt-domain-aset-rusak-icon);
+  --color-domain-aset-hilang-bg: var(--mt-domain-aset-hilang-bg);
+  --color-domain-aset-hilang-text: var(--mt-domain-aset-hilang-text);
+  --color-domain-aset-hilang-border: var(--mt-domain-aset-hilang-border);
+  --color-domain-aset-hilang-icon: var(--mt-domain-aset-hilang-icon);
+  --color-domain-kondisi-aset-baik-bg: var(--mt-domain-kondisi-aset-baik-bg);
+  --color-domain-kondisi-aset-baik-text: var(--mt-domain-kondisi-aset-baik-text);
+  --color-domain-kondisi-aset-baik-border: var(--mt-domain-kondisi-aset-baik-border);
+  --color-domain-kondisi-aset-baik-icon: var(--mt-domain-kondisi-aset-baik-icon);
+  --color-domain-kondisi-aset-rusak-ringan-bg: var(--mt-domain-kondisi-aset-rusak-ringan-bg);
+  --color-domain-kondisi-aset-rusak-ringan-text: var(--mt-domain-kondisi-aset-rusak-ringan-text);
+  --color-domain-kondisi-aset-rusak-ringan-border: var(--mt-domain-kondisi-aset-rusak-ringan-border);
+  --color-domain-kondisi-aset-rusak-ringan-icon: var(--mt-domain-kondisi-aset-rusak-ringan-icon);
+  --color-domain-kondisi-aset-rusak-berat-bg: var(--mt-domain-kondisi-aset-rusak-berat-bg);
+  --color-domain-kondisi-aset-rusak-berat-text: var(--mt-domain-kondisi-aset-rusak-berat-text);
+  --color-domain-kondisi-aset-rusak-berat-border: var(--mt-domain-kondisi-aset-rusak-berat-border);
+  --color-domain-kondisi-aset-rusak-berat-icon: var(--mt-domain-kondisi-aset-rusak-berat-icon);
+  --color-domain-peminjaman-diajukan-bg: var(--mt-domain-peminjaman-diajukan-bg);
+  --color-domain-peminjaman-diajukan-text: var(--mt-domain-peminjaman-diajukan-text);
+  --color-domain-peminjaman-diajukan-border: var(--mt-domain-peminjaman-diajukan-border);
+  --color-domain-peminjaman-diajukan-icon: var(--mt-domain-peminjaman-diajukan-icon);
+  --color-domain-peminjaman-disetujui-bg: var(--mt-domain-peminjaman-disetujui-bg);
+  --color-domain-peminjaman-disetujui-text: var(--mt-domain-peminjaman-disetujui-text);
+  --color-domain-peminjaman-disetujui-border: var(--mt-domain-peminjaman-disetujui-border);
+  --color-domain-peminjaman-disetujui-icon: var(--mt-domain-peminjaman-disetujui-icon);
+  --color-domain-peminjaman-dipinjam-bg: var(--mt-domain-peminjaman-dipinjam-bg);
+  --color-domain-peminjaman-dipinjam-text: var(--mt-domain-peminjaman-dipinjam-text);
+  --color-domain-peminjaman-dipinjam-border: var(--mt-domain-peminjaman-dipinjam-border);
+  --color-domain-peminjaman-dipinjam-icon: var(--mt-domain-peminjaman-dipinjam-icon);
+  --color-domain-peminjaman-ditolak-bg: var(--mt-domain-peminjaman-ditolak-bg);
+  --color-domain-peminjaman-ditolak-text: var(--mt-domain-peminjaman-ditolak-text);
+  --color-domain-peminjaman-ditolak-border: var(--mt-domain-peminjaman-ditolak-border);
+  --color-domain-peminjaman-ditolak-icon: var(--mt-domain-peminjaman-ditolak-icon);
+  --color-domain-peminjaman-dikembalikan-bg: var(--mt-domain-peminjaman-dikembalikan-bg);
+  --color-domain-peminjaman-dikembalikan-text: var(--mt-domain-peminjaman-dikembalikan-text);
+  --color-domain-peminjaman-dikembalikan-border: var(--mt-domain-peminjaman-dikembalikan-border);
+  --color-domain-peminjaman-dikembalikan-icon: var(--mt-domain-peminjaman-dikembalikan-icon);
+  --color-domain-peminjaman-terlambat-bg: var(--mt-domain-peminjaman-terlambat-bg);
+  --color-domain-peminjaman-terlambat-text: var(--mt-domain-peminjaman-terlambat-text);
+  --color-domain-peminjaman-terlambat-border: var(--mt-domain-peminjaman-terlambat-border);
+  --color-domain-peminjaman-terlambat-icon: var(--mt-domain-peminjaman-terlambat-icon);
+  --color-domain-dokumen-privat-bg: var(--mt-domain-dokumen-privat-bg);
+  --color-domain-dokumen-privat-text: var(--mt-domain-dokumen-privat-text);
+  --color-domain-dokumen-privat-border: var(--mt-domain-dokumen-privat-border);
+  --color-domain-dokumen-privat-icon: var(--mt-domain-dokumen-privat-icon);
+  --color-domain-dokumen-internal-bg: var(--mt-domain-dokumen-internal-bg);
+  --color-domain-dokumen-internal-text: var(--mt-domain-dokumen-internal-text);
+  --color-domain-dokumen-internal-border: var(--mt-domain-dokumen-internal-border);
+  --color-domain-dokumen-internal-icon: var(--mt-domain-dokumen-internal-icon);
+  --color-domain-dokumen-publik-bg: var(--mt-domain-dokumen-publik-bg);
+  --color-domain-dokumen-publik-text: var(--mt-domain-dokumen-publik-text);
+  --color-domain-dokumen-publik-border: var(--mt-domain-dokumen-publik-border);
+  --color-domain-dokumen-publik-icon: var(--mt-domain-dokumen-publik-icon);
+  --color-domain-visibilitas-acara-publik-bg: var(--mt-domain-visibilitas-acara-publik-bg);
+  --color-domain-visibilitas-acara-publik-text: var(--mt-domain-visibilitas-acara-publik-text);
+  --color-domain-visibilitas-acara-publik-border: var(--mt-domain-visibilitas-acara-publik-border);
+  --color-domain-visibilitas-acara-publik-icon: var(--mt-domain-visibilitas-acara-publik-icon);
+  --color-domain-visibilitas-acara-internal-bg: var(--mt-domain-visibilitas-acara-internal-bg);
+  --color-domain-visibilitas-acara-internal-text: var(--mt-domain-visibilitas-acara-internal-text);
+  --color-domain-visibilitas-acara-internal-border: var(--mt-domain-visibilitas-acara-internal-border);
+  --color-domain-visibilitas-acara-internal-icon: var(--mt-domain-visibilitas-acara-internal-icon);
+  --color-domain-waktu-acara-akan-datang-bg: var(--mt-domain-waktu-acara-akan-datang-bg);
+  --color-domain-waktu-acara-akan-datang-text: var(--mt-domain-waktu-acara-akan-datang-text);
+  --color-domain-waktu-acara-akan-datang-border: var(--mt-domain-waktu-acara-akan-datang-border);
+  --color-domain-waktu-acara-akan-datang-icon: var(--mt-domain-waktu-acara-akan-datang-icon);
+  --color-domain-waktu-acara-berlangsung-bg: var(--mt-domain-waktu-acara-berlangsung-bg);
+  --color-domain-waktu-acara-berlangsung-text: var(--mt-domain-waktu-acara-berlangsung-text);
+  --color-domain-waktu-acara-berlangsung-border: var(--mt-domain-waktu-acara-berlangsung-border);
+  --color-domain-waktu-acara-berlangsung-icon: var(--mt-domain-waktu-acara-berlangsung-icon);
+  --color-domain-waktu-acara-selesai-bg: var(--mt-domain-waktu-acara-selesai-bg);
+  --color-domain-waktu-acara-selesai-text: var(--mt-domain-waktu-acara-selesai-text);
+  --color-domain-waktu-acara-selesai-border: var(--mt-domain-waktu-acara-selesai-border);
+  --color-domain-waktu-acara-selesai-icon: var(--mt-domain-waktu-acara-selesai-icon);
+  --color-domain-waktu-acara-dibatalkan-bg: var(--mt-domain-waktu-acara-dibatalkan-bg);
+  --color-domain-waktu-acara-dibatalkan-text: var(--mt-domain-waktu-acara-dibatalkan-text);
+  --color-domain-waktu-acara-dibatalkan-border: var(--mt-domain-waktu-acara-dibatalkan-border);
+  --color-domain-waktu-acara-dibatalkan-icon: var(--mt-domain-waktu-acara-dibatalkan-icon);
+  --color-domain-rsvp-terdaftar-bg: var(--mt-domain-rsvp-terdaftar-bg);
+  --color-domain-rsvp-terdaftar-text: var(--mt-domain-rsvp-terdaftar-text);
+  --color-domain-rsvp-terdaftar-border: var(--mt-domain-rsvp-terdaftar-border);
+  --color-domain-rsvp-terdaftar-icon: var(--mt-domain-rsvp-terdaftar-icon);
+  --color-domain-rsvp-hadir-bg: var(--mt-domain-rsvp-hadir-bg);
+  --color-domain-rsvp-hadir-text: var(--mt-domain-rsvp-hadir-text);
+  --color-domain-rsvp-hadir-border: var(--mt-domain-rsvp-hadir-border);
+  --color-domain-rsvp-hadir-icon: var(--mt-domain-rsvp-hadir-icon);
+  --color-domain-rsvp-tidak-hadir-bg: var(--mt-domain-rsvp-tidak-hadir-bg);
+  --color-domain-rsvp-tidak-hadir-text: var(--mt-domain-rsvp-tidak-hadir-text);
+  --color-domain-rsvp-tidak-hadir-border: var(--mt-domain-rsvp-tidak-hadir-border);
+  --color-domain-rsvp-tidak-hadir-icon: var(--mt-domain-rsvp-tidak-hadir-icon);
+  --color-domain-rsvp-ragu-bg: var(--mt-domain-rsvp-ragu-bg);
+  --color-domain-rsvp-ragu-text: var(--mt-domain-rsvp-ragu-text);
+  --color-domain-rsvp-ragu-border: var(--mt-domain-rsvp-ragu-border);
+  --color-domain-rsvp-ragu-icon: var(--mt-domain-rsvp-ragu-icon);
+  --color-domain-artikel-draft-bg: var(--mt-domain-artikel-draft-bg);
+  --color-domain-artikel-draft-text: var(--mt-domain-artikel-draft-text);
+  --color-domain-artikel-draft-border: var(--mt-domain-artikel-draft-border);
+  --color-domain-artikel-draft-icon: var(--mt-domain-artikel-draft-icon);
+  --color-domain-artikel-review-bg: var(--mt-domain-artikel-review-bg);
+  --color-domain-artikel-review-text: var(--mt-domain-artikel-review-text);
+  --color-domain-artikel-review-border: var(--mt-domain-artikel-review-border);
+  --color-domain-artikel-review-icon: var(--mt-domain-artikel-review-icon);
+  --color-domain-artikel-terjadwal-bg: var(--mt-domain-artikel-terjadwal-bg);
+  --color-domain-artikel-terjadwal-text: var(--mt-domain-artikel-terjadwal-text);
+  --color-domain-artikel-terjadwal-border: var(--mt-domain-artikel-terjadwal-border);
+  --color-domain-artikel-terjadwal-icon: var(--mt-domain-artikel-terjadwal-icon);
+  --color-domain-artikel-terbit-bg: var(--mt-domain-artikel-terbit-bg);
+  --color-domain-artikel-terbit-text: var(--mt-domain-artikel-terbit-text);
+  --color-domain-artikel-terbit-border: var(--mt-domain-artikel-terbit-border);
+  --color-domain-artikel-terbit-icon: var(--mt-domain-artikel-terbit-icon);
+  --color-domain-organisasi-terverifikasi-bg: var(--mt-domain-organisasi-terverifikasi-bg);
+  --color-domain-organisasi-terverifikasi-text: var(--mt-domain-organisasi-terverifikasi-text);
+  --color-domain-organisasi-terverifikasi-border: var(--mt-domain-organisasi-terverifikasi-border);
+  --color-domain-organisasi-terverifikasi-icon: var(--mt-domain-organisasi-terverifikasi-icon);
+  --color-domain-organisasi-belum-terverifikasi-bg: var(--mt-domain-organisasi-belum-terverifikasi-bg);
+  --color-domain-organisasi-belum-terverifikasi-text: var(--mt-domain-organisasi-belum-terverifikasi-text);
+  --color-domain-organisasi-belum-terverifikasi-border: var(--mt-domain-organisasi-belum-terverifikasi-border);
+  --color-domain-organisasi-belum-terverifikasi-icon: var(--mt-domain-organisasi-belum-terverifikasi-icon);
+  --color-domain-organisasi-dibekukan-bg: var(--mt-domain-organisasi-dibekukan-bg);
+  --color-domain-organisasi-dibekukan-text: var(--mt-domain-organisasi-dibekukan-text);
+  --color-domain-organisasi-dibekukan-border: var(--mt-domain-organisasi-dibekukan-border);
+  --color-domain-organisasi-dibekukan-icon: var(--mt-domain-organisasi-dibekukan-icon);
+  --color-domain-organisasi-nonaktif-bg: var(--mt-domain-organisasi-nonaktif-bg);
+  --color-domain-organisasi-nonaktif-text: var(--mt-domain-organisasi-nonaktif-text);
+  --color-domain-organisasi-nonaktif-border: var(--mt-domain-organisasi-nonaktif-border);
+  --color-domain-organisasi-nonaktif-icon: var(--mt-domain-organisasi-nonaktif-icon);
+  --color-domain-pengajuan-organisasi-diajukan-bg: var(--mt-domain-pengajuan-organisasi-diajukan-bg);
+  --color-domain-pengajuan-organisasi-diajukan-text: var(--mt-domain-pengajuan-organisasi-diajukan-text);
+  --color-domain-pengajuan-organisasi-diajukan-border: var(--mt-domain-pengajuan-organisasi-diajukan-border);
+  --color-domain-pengajuan-organisasi-diajukan-icon: var(--mt-domain-pengajuan-organisasi-diajukan-icon);
+  --color-domain-pengajuan-organisasi-revisi-bg: var(--mt-domain-pengajuan-organisasi-revisi-bg);
+  --color-domain-pengajuan-organisasi-revisi-text: var(--mt-domain-pengajuan-organisasi-revisi-text);
+  --color-domain-pengajuan-organisasi-revisi-border: var(--mt-domain-pengajuan-organisasi-revisi-border);
+  --color-domain-pengajuan-organisasi-revisi-icon: var(--mt-domain-pengajuan-organisasi-revisi-icon);
+  --color-domain-pengajuan-organisasi-disetujui-bg: var(--mt-domain-pengajuan-organisasi-disetujui-bg);
+  --color-domain-pengajuan-organisasi-disetujui-text: var(--mt-domain-pengajuan-organisasi-disetujui-text);
+  --color-domain-pengajuan-organisasi-disetujui-border: var(--mt-domain-pengajuan-organisasi-disetujui-border);
+  --color-domain-pengajuan-organisasi-disetujui-icon: var(--mt-domain-pengajuan-organisasi-disetujui-icon);
+  --color-domain-pengajuan-organisasi-ditolak-bg: var(--mt-domain-pengajuan-organisasi-ditolak-bg);
+  --color-domain-pengajuan-organisasi-ditolak-text: var(--mt-domain-pengajuan-organisasi-ditolak-text);
+  --color-domain-pengajuan-organisasi-ditolak-border: var(--mt-domain-pengajuan-organisasi-ditolak-border);
+  --color-domain-pengajuan-organisasi-ditolak-icon: var(--mt-domain-pengajuan-organisasi-ditolak-icon);
+  --color-domain-transaksi-pemasukan-bg: var(--mt-domain-transaksi-pemasukan-bg);
+  --color-domain-transaksi-pemasukan-text: var(--mt-domain-transaksi-pemasukan-text);
+  --color-domain-transaksi-pemasukan-border: var(--mt-domain-transaksi-pemasukan-border);
+  --color-domain-transaksi-pemasukan-icon: var(--mt-domain-transaksi-pemasukan-icon);
+  --color-domain-transaksi-pengeluaran-bg: var(--mt-domain-transaksi-pengeluaran-bg);
+  --color-domain-transaksi-pengeluaran-text: var(--mt-domain-transaksi-pengeluaran-text);
+  --color-domain-transaksi-pengeluaran-border: var(--mt-domain-transaksi-pengeluaran-border);
+  --color-domain-transaksi-pengeluaran-icon: var(--mt-domain-transaksi-pengeluaran-icon);
+  --color-domain-transaksi-dibatalkan-bg: var(--mt-domain-transaksi-dibatalkan-bg);
+  --color-domain-transaksi-dibatalkan-text: var(--mt-domain-transaksi-dibatalkan-text);
+  --color-domain-transaksi-dibatalkan-border: var(--mt-domain-transaksi-dibatalkan-border);
+  --color-domain-transaksi-dibatalkan-icon: var(--mt-domain-transaksi-dibatalkan-icon);
+  --color-domain-komentar-menunggu-bg: var(--mt-domain-komentar-menunggu-bg);
+  --color-domain-komentar-menunggu-text: var(--mt-domain-komentar-menunggu-text);
+  --color-domain-komentar-menunggu-border: var(--mt-domain-komentar-menunggu-border);
+  --color-domain-komentar-menunggu-icon: var(--mt-domain-komentar-menunggu-icon);
+  --color-domain-komentar-disetujui-bg: var(--mt-domain-komentar-disetujui-bg);
+  --color-domain-komentar-disetujui-text: var(--mt-domain-komentar-disetujui-text);
+  --color-domain-komentar-disetujui-border: var(--mt-domain-komentar-disetujui-border);
+  --color-domain-komentar-disetujui-icon: var(--mt-domain-komentar-disetujui-icon);
+  --color-domain-komentar-spam-bg: var(--mt-domain-komentar-spam-bg);
+  --color-domain-komentar-spam-text: var(--mt-domain-komentar-spam-text);
+  --color-domain-komentar-spam-border: var(--mt-domain-komentar-spam-border);
+  --color-domain-komentar-spam-icon: var(--mt-domain-komentar-spam-icon);
+  --color-domain-notifikasi-antri-bg: var(--mt-domain-notifikasi-antri-bg);
+  --color-domain-notifikasi-antri-text: var(--mt-domain-notifikasi-antri-text);
+  --color-domain-notifikasi-antri-border: var(--mt-domain-notifikasi-antri-border);
+  --color-domain-notifikasi-antri-icon: var(--mt-domain-notifikasi-antri-icon);
+  --color-domain-notifikasi-terkirim-bg: var(--mt-domain-notifikasi-terkirim-bg);
+  --color-domain-notifikasi-terkirim-text: var(--mt-domain-notifikasi-terkirim-text);
+  --color-domain-notifikasi-terkirim-border: var(--mt-domain-notifikasi-terkirim-border);
+  --color-domain-notifikasi-terkirim-icon: var(--mt-domain-notifikasi-terkirim-icon);
+  --color-domain-notifikasi-gagal-bg: var(--mt-domain-notifikasi-gagal-bg);
+  --color-domain-notifikasi-gagal-text: var(--mt-domain-notifikasi-gagal-text);
+  --color-domain-notifikasi-gagal-border: var(--mt-domain-notifikasi-gagal-border);
+  --color-domain-notifikasi-gagal-icon: var(--mt-domain-notifikasi-gagal-icon);
+  --color-domain-prioritas-p0-bg: var(--mt-domain-prioritas-p0-bg);
+  --color-domain-prioritas-p0-text: var(--mt-domain-prioritas-p0-text);
+  --color-domain-prioritas-p0-border: var(--mt-domain-prioritas-p0-border);
+  --color-domain-prioritas-p0-icon: var(--mt-domain-prioritas-p0-icon);
+  --color-domain-prioritas-p1-bg: var(--mt-domain-prioritas-p1-bg);
+  --color-domain-prioritas-p1-text: var(--mt-domain-prioritas-p1-text);
+  --color-domain-prioritas-p1-border: var(--mt-domain-prioritas-p1-border);
+  --color-domain-prioritas-p1-icon: var(--mt-domain-prioritas-p1-icon);
+  --color-domain-prioritas-p2-bg: var(--mt-domain-prioritas-p2-bg);
+  --color-domain-prioritas-p2-text: var(--mt-domain-prioritas-p2-text);
+  --color-domain-prioritas-p2-border: var(--mt-domain-prioritas-p2-border);
+  --color-domain-prioritas-p2-icon: var(--mt-domain-prioritas-p2-icon);
+  --font-ui: var(--mt-font-ui);
+  --font-serif: var(--mt-font-serif);
+  --font-mono: var(--mt-font-mono);
+  --radius-none: var(--mt-radius-none);
+  --radius-xs: var(--mt-radius-xs);
+  --radius-sm: var(--mt-radius-sm);
+  --radius-md: var(--mt-radius-md);
+  --radius-lg: var(--mt-radius-lg);
+  --radius-xl: var(--mt-radius-xl);
+  --radius-2xl: var(--mt-radius-2xl);
+  --radius-full: var(--mt-radius-full);
+  --shadow-xs: var(--mt-shadow-xs);
+  --shadow-sm: var(--mt-shadow-sm);
+  --shadow-md: var(--mt-shadow-md);
+  --shadow-lg: var(--mt-shadow-lg);
+}
+
+/* Tipografi = text style Figma "Mantra/…" */
+.mt-display-xl { font-family: var(--mt-font-serif); font-weight: 500; font-size: 4rem; line-height: 4.25rem; letter-spacing: -0.015em; }
+.mt-display-l { font-family: var(--mt-font-serif); font-weight: 500; font-size: 3rem; line-height: 3.375rem; letter-spacing: -0.01em; }
+.mt-display-m { font-family: var(--mt-font-serif); font-weight: 500; font-size: 2.25rem; line-height: 2.625rem; letter-spacing: -0.005em; }
+.mt-heading-h1 { font-family: var(--mt-font-ui); font-weight: 700; font-size: 2rem; line-height: 2.5rem; letter-spacing: -0.01em; }
+.mt-heading-h2 { font-family: var(--mt-font-ui); font-weight: 700; font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.005em; }
+.mt-heading-h3 { font-family: var(--mt-font-ui); font-weight: 600; font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -0.0025em; }
+.mt-heading-h4 { font-family: var(--mt-font-ui); font-weight: 600; font-size: 1rem; line-height: 1.5rem; letter-spacing: 0em; }
+.mt-body-l { font-family: var(--mt-font-ui); font-weight: 400; font-size: 1rem; line-height: 1.625rem; letter-spacing: 0em; }
+.mt-body-m { font-family: var(--mt-font-ui); font-weight: 400; font-size: 0.875rem; line-height: 1.375rem; letter-spacing: 0em; }
+.mt-body-m-strong { font-family: var(--mt-font-ui); font-weight: 600; font-size: 0.875rem; line-height: 1.375rem; letter-spacing: 0em; }
+.mt-body-s { font-family: var(--mt-font-ui); font-weight: 400; font-size: 0.8125rem; line-height: 1.25rem; letter-spacing: 0em; }
+.mt-body-s-strong { font-family: var(--mt-font-ui); font-weight: 600; font-size: 0.8125rem; line-height: 1.25rem; letter-spacing: 0em; }
+.mt-label-m { font-family: var(--mt-font-ui); font-weight: 600; font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.02em; }
+.mt-label-s { font-family: var(--mt-font-ui); font-weight: 500; font-size: 0.6875rem; line-height: 0.875rem; letter-spacing: 0.02em; }
+.mt-caption { font-family: var(--mt-font-ui); font-weight: 400; font-size: 0.75rem; line-height: 1rem; letter-spacing: 0em; }
+.mt-button-m { font-family: var(--mt-font-ui); font-weight: 600; font-size: 0.875rem; line-height: 1.25rem; letter-spacing: 0em; }
+.mt-button-s { font-family: var(--mt-font-ui); font-weight: 600; font-size: 0.8125rem; line-height: 1.125rem; letter-spacing: 0em; }
+.mt-angka-stat { font-family: var(--mt-font-ui); font-weight: 700; font-size: 1.75rem; line-height: 2rem; letter-spacing: -0.005em; }
+.mt-angka-tabel { font-family: var(--mt-font-mono); font-weight: 400; font-size: 0.8125rem; line-height: 1.25rem; letter-spacing: 0em; }
+.mt-artikel-isi { font-family: var(--mt-font-serif); font-weight: 400; font-size: 1.125rem; line-height: 1.875rem; letter-spacing: 0em; }
+.mt-artikel-kutipan { font-family: var(--mt-font-serif); font-weight: 400; font-style: italic; font-size: 1.375rem; line-height: 2rem; letter-spacing: 0em; }
+@media (max-width: 767px) {
+  .mt-display-xl { font-size: 2.25rem; line-height: 2.625rem; }
+  .mt-display-l { font-size: 2rem; line-height: 2.5rem; }
+  .mt-display-m { font-size: 1.75rem; line-height: 2.25rem; }
+  .mt-heading-h1 { font-size: 1.625rem; line-height: 2.125rem; }
+  .mt-artikel-isi { font-size: 1.0625rem; line-height: 1.75rem; }
+}
